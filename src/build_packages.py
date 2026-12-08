@@ -5,7 +5,7 @@ key — an object grouping packages to install into the jail image by manager. I
 `apt` list names Debian packages added on top of the fixed set baked into
 docker/claude/Dockerfile, its `pip` list names Python distributions installed
 into a venv baked into the same image, and its `npm` list names Node packages
-installed (with the bundled `yarn`) into a tree baked into it too. All must be
+installed (with `yarn`) into a tree baked into it too. All must be
 installed at *build* time: a running jail's only egress is the default-deny Squid
 proxy, which would refuse the Debian mirrors, PyPI and the npm registry, so a
 startup `apt-get`/`pip install`/`yarn add` cannot work. The launcher turns the

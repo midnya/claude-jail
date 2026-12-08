@@ -291,9 +291,10 @@ Available keys:
     - The venv is read-only and `--user` installs are disabled.
   - `npm`: Node packages. An entry is an npm name with an optional `@scope/`
     prefix and an optional `@version` range.
-    - They are installed with the image's bundled [`yarn`](https://yarnpkg.com)
-      into a root-owned tree, with its bin dir prepended to `PATH` and the
-      modules on `NODE_PATH` (so the CLI tools run and the modules `require()`).
+    - They are installed with [`yarn`](https://yarnpkg.com) 1, added to the
+      image only when this list is non-empty, into a root-owned tree, with its
+      bin dir prepended to `PATH` and the modules on `NODE_PATH` (so the CLI
+      tools run and the modules `require()`).
   - Note that the package sets are folded into the image tag, so changing a list
     builds a fresh image and leaves the previous one behind. Clean with
     `claude-jail prune`.

@@ -77,7 +77,7 @@ RUN if [ -n "$EXTRA_PIP_PACKAGES" ]; then \
         rm /tmp/requirements.txt; \
     fi
 
-# Extra npm packages, installed at build time with the bundled yarn into a
+# Extra npm packages, installed at build time with yarn into a
 # root-owned (so read-only to the agent), world-readable tree, prepended to PATH.
 # NODE_PATH makes them require()-able too (CommonJS only; the ESM loader ignores it).
 ENV NODE_PATH="/opt/jail-node/node_modules"
@@ -87,6 +87,7 @@ RUN printf 'export PATH="/opt/jail-node/node_modules/.bin:$PATH"\n' > /etc/profi
 ARG EXTRA_NPM_PACKAGES=""
 RUN if [ -n "$EXTRA_NPM_PACKAGES" ]; then \
         set -f; \
+        npm install -g --no-audit --no-fund yarn@1 && \
         mkdir -p /opt/jail-node && \
         printf '{"name":"jail-node","private":true}\n' > /opt/jail-node/package.json && \
         cd /opt/jail-node && \
